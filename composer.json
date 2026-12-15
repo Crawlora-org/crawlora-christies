@@ -1,0 +1,50 @@
+{
+  "name": "crawlora/christies",
+  "description": "PHP client for Crawlora's hosted Christie’s API. Access auction calendars, lots, results, artists, departments, and private-sale listings.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "christies",
+    "christie-s",
+    "christies-api",
+    "christie-s-api",
+    "christies-scraper",
+    "christie-s-scraper",
+    "christies-data",
+    "christie-s-data",
+    "christies-auction-calendars",
+    "christies-lots",
+    "christies-results",
+    "christies-artists",
+    "christies-departments",
+    "christies-private-sale-listings"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Christies\\": "php/src/Crawlora/Christies/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Christies\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=christies-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-christies",
+    "docs": "https://github.com/Crawlora-org/crawlora-christies/blob/main/php/README.md"
+  }
+}

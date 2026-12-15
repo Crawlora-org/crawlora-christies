@@ -1,0 +1,2831 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "christies.Artist": {
+      "properties": {
+        "letter": {
+          "description": "Letter is the index section the site files the artist under (by surname).",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the artist page's path segment.",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.ArtistLotsResponse": {
+      "properties": {
+        "availability": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "lot_count": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "page_id": {
+          "type": "string"
+        },
+        "total_hits": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "christies.ArtistResponse": {
+      "properties": {
+        "biography_html": {
+          "description": "BiographyHTML is the biography as the page's read-more block carries it.",
+          "type": "string"
+        },
+        "biography_text": {
+          "type": "string"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "components": {
+          "description": "Components holds every data block the page embeds: configurableSearch (the first\nlots, the filter groups with ids and counts, the sort menu and the lot list\nendpoint) and tags_lpHeader (the related-artists endpoint).",
+          "type": "object"
+        },
+        "datasource_id": {
+          "description": "DatasourceID and PageID go to christies_artist_lots with the artist's lot list.",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "lot_count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "page_id": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total_lots": {
+          "description": "TotalLots is the artist's lot count across auctions and private sales;\nLotCount is how many of them this page carries in components.configurableSearch.",
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.ArtistsResponse": {
+      "properties": {
+        "artists": {
+          "items": {
+            "$ref": "#/definitions/christies.Artist"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "letters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.CalendarEvent": {
+      "properties": {
+        "card": {
+          "type": "object"
+        },
+        "categories": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "date_label": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "id": {
+          "description": "ID is the sale id for an auction and a location-event id for an exhibition.",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_progress": {
+          "type": "boolean"
+        },
+        "item": {
+          "type": "object"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "locations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "product_flag": {
+          "type": "string"
+        },
+        "sale_id": {
+          "description": "SaleID and SaleNumber are the ids christies_auction and christies_auction_lots take.",
+          "type": "string"
+        },
+        "sale_number": {
+          "type": "string"
+        },
+        "sale_room_code": {
+          "description": "SaleRoomCode is the first saleroom key (CKS, NYR, HGK and so on).",
+          "type": "string"
+        },
+        "sale_total": {
+          "type": "string"
+        },
+        "sale_type": {
+          "type": "string"
+        },
+        "sale_type_label": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "viewing_times": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "christies.CalendarResponse": {
+      "properties": {
+        "available_months": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "closed_result_months": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/christies.CalendarEvent"
+          },
+          "type": "array"
+        },
+        "filters": {
+          "description": "Filters is the page's filterOptions: the type, exhibitionsAndEvents, location,\ncategory and year groups with each value, label and count.",
+          "type": "object"
+        },
+        "language": {
+          "type": "string"
+        },
+        "loaded_month_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "loaded_result_count": {
+          "type": "integer"
+        },
+        "result_count": {
+          "description": "ResultCount is every matching event across all months the calendar lists;\nLoadedResultCount is how many of them this page carries in events.",
+          "type": "integer"
+        },
+        "result_months": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "route_state": {
+          "type": "object"
+        },
+        "series_options": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.Component": {
+      "properties": {
+        "components": {
+          "items": {
+            "$ref": "#/definitions/christies.Component"
+          },
+          "type": "array"
+        },
+        "data_source": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        },
+        "uid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.Department": {
+      "properties": {
+        "group": {
+          "description": "Group is the directory's own alphabetical bucket (#, A-B, C-D and so on).",
+          "type": "string"
+        },
+        "group_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is what christies_department takes.",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.DepartmentResponse": {
+      "properties": {
+        "blocks": {
+          "type": "object"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "component_props": {
+          "type": "object"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/definitions/christies.Component"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "object"
+        },
+        "language": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.DepartmentsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "departments": {
+          "items": {
+            "$ref": "#/definitions/christies.Department"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "language": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.LotsResponse": {
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "lot_count": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sale_id": {
+          "type": "string"
+        },
+        "total_hits": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "christies.OnlineLotsResponse": {
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "lot_count": {
+          "type": "integer"
+        },
+        "online_sale_id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "total_hits": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "christies.OnlinePage": {
+      "properties": {
+        "bri_data_model": {
+          "type": "object"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "components": {
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "linked_data": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "lot_number": {
+          "type": "string"
+        },
+        "online_sale_id": {
+          "type": "integer"
+        },
+        "sale_number": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/christies.Section"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.Page": {
+      "properties": {
+        "canonical": {
+          "type": "string"
+        },
+        "components": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/christies.Section"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.PrivateSalesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        },
+        "language": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.ResultsResponse": {
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "christies.SaleSearchResponse": {
+      "properties": {
+        "availability": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sale_count": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "christies.SearchResponse": {
+      "properties": {
+        "availability": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "lot_count": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "total_hits": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "christies.Section": {
+      "properties": {
+        "html": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.SpecialistResponse": {
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.SpecialistsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "christies.artistLotsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.ArtistLotsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.artistResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.ArtistResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.artistsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.ArtistsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.calendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.CalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.departmentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.DepartmentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.departmentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.DepartmentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.lotsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.LotsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.onlineLotsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.OnlineLotsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.onlinePageDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.OnlinePage"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.pageResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.Page"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.privateSalesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.PrivateSalesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.resultsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.ResultsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.saleSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.SaleSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.specialistResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.SpecialistResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "christies.specialistsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/christies.SpecialistsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/christies/artist": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one artist page (`/en/artists/{slug}`): the artist's `name`, biography (`biography_html`, `biography_text`), SEO fields and every data block the page embeds in `components`: `configurableSearch` holds the first 50 of the artist's lots (auction, online-only and private-sale), the filter groups with ids and counts (ways to buy, category, price range, availability, material, date, item type, origin) and the sort menu, and `tags_lpHeader` the related-artists request. `total_lots` counts all of the artist's lots. `page_id` and `datasource_id` go to `christies_artist_lots` to page through, sort and filter the artist's lots. The slug comes from `christies_artists`; an unknown slug returns 404. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-artist",
+        "parameters": [
+          {
+            "description": "Artist page slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "andy-warhol"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.artistResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's artist page",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/artist-lots": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns 50 lots from one offset of an artist's lot list (`apim.christies.com/search-client` with the artist page's `pageId`) in `data`: each lot with object id, lot number, title lines, description, image set, estimate and price realised text, sale and URL (auction lots, online-only lots and private-sale items), plus `filters` and `total_pages`. `page_id` comes from `christies_artist`. `availability` is `all` (default), `upcoming` or `past` (sold). `sort_by` is `relevance`, `alllots_asc` or `alllots_desc` (price). `filter_ids` takes ids from the artist's filters (for example `SaleType{PrivateSale}` or `CoaMaterialMediumValues{screenprint}`), separated by `|`; `keyword`, `estimate_low` and `estimate_high` narrow the list; `offset` is the index of the first lot (any value, 50 lots per call). `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-artist-lots",
+        "parameters": [
+          {
+            "description": "The artist page_id from christies_artist",
+            "in": "query",
+            "name": "page_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ceb571a4-5f50-4792-a857-f6d3e9dbc7d1"
+          },
+          {
+            "description": "The artist page datasource_id from christies_artist; all artist pages share the default",
+            "in": "query",
+            "name": "datasource_id",
+            "type": "string"
+          },
+          {
+            "default": "all",
+            "description": "Lots to list",
+            "enum": [
+              "all",
+              "upcoming",
+              "past"
+            ],
+            "in": "query",
+            "name": "availability",
+            "type": "string"
+          },
+          {
+            "default": "relevance",
+            "description": "Sort order",
+            "enum": [
+              "relevance",
+              "alllots_asc",
+              "alllots_desc"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Keyword within the artist lots",
+            "in": "query",
+            "name": "keyword",
+            "type": "string"
+          },
+          {
+            "description": "Filter ids from the artist filters, separated by |",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string"
+          },
+          {
+            "description": "Lowest estimate",
+            "in": "query",
+            "name": "estimate_low",
+            "type": "string"
+          },
+          {
+            "description": "Highest estimate",
+            "in": "query",
+            "name": "estimate_high",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Index of the first lot, 50 lots per call",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.artistLotsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an artist's lots at Christie's",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/artists": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Christie's artists and makers index (`/en/artists`): every entry the site lists on one page (2,041 on 2026-12-06) (the site has no paging), each with the name, slug, artist page URL and the index letter it is filed under (by surname; the Chinese locales file by script and stroke group). A few names appear under two spellings with one slug. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-artists",
+        "parameters": [
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.artistsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Christie's featured artists and makers",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/auction": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data blocks Christie's sale browse page (`/en/auction/auction-{sale_id}/browse-lots`) embeds, in `components`: `lots` (the first page of lots, every filter group with its filter ids and counts, the sort menu, the lot search parameters including the sale number and saleroom code, and the total lot count) and `auction` (sale type, status, dates, times, location, sale totals, conditions of sale and calendar links), with the page title and canonical URL. Use `christies_auction_lots` to page through the lots. A sale id that does not exist returns 404; online-only sales live on a separate site: use `christies_online_sale`. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-auction",
+        "parameters": [
+          {
+            "description": "Sale id",
+            "in": "query",
+            "name": "sale_id",
+            "required": true,
+            "type": "string",
+            "x-example": "31190"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.pageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's sale page",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/auction-lots": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (up to 84 lots) of Christie's own lot search response (`/api/discoverywebsite/auctionpages/lotsearch`) in `data`: each lot's object id, lot number, title lines, full description HTML, image set, estimate low and high with text, price realised, current bid, withdrawn and price-on-request flags, and lot URL, plus `total_hits_filtered`. `sale_id`, `sale_number` and `sale_room_code` come from `christies_auction` (the `lots` component's `lot_search_api_endpoint.parameters`). `sort_by` is `lotnumber`, `highestimate_asc` or `highestimate_desc`; `filter_ids` takes a filter id from the same component (for example `CoaArtists{Anthony+Nelme}`); `search_phrase`, `estimate_low` and `estimate_high` narrow the sale. The page size is fixed by the upstream; `load_all` returns every lot of the selection in one response. `themeids` and the site's other undocumented parameters are not exposed (the upstream ignores them or no value space is published). `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`, `ja`, `ko`.",
+        "operationId": "christies-auction-lots",
+        "parameters": [
+          {
+            "description": "Sale id",
+            "in": "query",
+            "name": "sale_id",
+            "required": true,
+            "type": "string",
+            "x-example": "31190"
+          },
+          {
+            "description": "Sale number",
+            "in": "query",
+            "name": "sale_number",
+            "required": true,
+            "type": "string",
+            "x-example": "24543"
+          },
+          {
+            "description": "Saleroom code",
+            "in": "query",
+            "name": "sale_room_code",
+            "required": true,
+            "type": "string",
+            "x-example": "CKS"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt",
+              "ja",
+              "ko"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "lotnumber",
+            "description": "Sort order",
+            "enum": [
+              "lotnumber",
+              "highestimate_asc",
+              "highestimate_desc"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Keyword within the sale",
+            "in": "query",
+            "name": "search_phrase",
+            "type": "string"
+          },
+          {
+            "description": "Filter id from the sale page",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string"
+          },
+          {
+            "description": "Lowest estimate",
+            "in": "query",
+            "name": "estimate_low",
+            "type": "string"
+          },
+          {
+            "description": "Highest estimate",
+            "in": "query",
+            "name": "estimate_high",
+            "type": "string"
+          },
+          {
+            "description": "Return every lot of the selection in one response",
+            "in": "query",
+            "name": "load_all",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.lotsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the lots of one Christie's sale",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/auction-results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Christie's own monthly auction results response (`/api/discoverywebsite/auctioncalendar/auctionresults`) in `data`: every auction and online sale of the month in `events` (sale id and number, title, dates, location, sale total, image set, landing URL, filter ids), the category, location and event filter groups with counts in `filters`, the month and year picker in `options`, and the previous and next month links. Pass `month` and `year` together, or neither for the latest month. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`, `ja`, `ko`. Results run from January 1998. Use `christies_auction` with a sale id for the sale's lots and filters.",
+        "operationId": "christies-auction-results",
+        "parameters": [
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt",
+              "ja",
+              "ko"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Month 1-12; give with year",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer"
+          },
+          {
+            "description": "Year, 1998 onward; give with month",
+            "in": "query",
+            "minimum": 1998,
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.resultsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one month of Christie's auction results",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/calendar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Christie's auction calendar page (`/en/calendar`): upcoming and in-progress live auctions, online-only sales, exhibitions and events in `events`, soonest month first. Each event carries `sale_id`, `sale_number` and `sale_room_code` (the three ids `christies_auction_lots` takes, and `sale_id` for `christies_auction`), the title, `sale_type` (`live` or `onlineOnly`), `status` (`browse`, `inProgress`, `preview`, `comingSoon`), start and end dates, the displayed date label, location, department, the page URL, image URL, viewing times with addresses, and the site's own `item` and `card` objects whole. Sales still in `preview` or `comingSoon` have no browsable sale page yet, and online-only sales link to the online-only sign-in URL; `christies_auction` answers 404 for both. `filters` lists every filter value with its count, `available_months` the months the calendar covers and `series_options` the marquee weeks. The page loads the current month first: pass `year` and `month` together to load every month from the current one through that month (give the last entry of `available_months` for the whole calendar). `type`, `location`, `category`, `exhibitions_and_events`, `series` and `keyword` filter the events; comma-separated values within one filter combine. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-calendar",
+        "parameters": [
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Last year to load, with month; the current year or later",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "description": "Last month to load, with year",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer"
+          },
+          {
+            "description": "Sale type; comma-separated values combine",
+            "enum": [
+              "live",
+              "onlineOnly"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Saleroom group value from filters.location, such as CKS or NEW|NYR; comma-separated values combine",
+            "in": "query",
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "description": "Department group id from filters.category, such as 7; comma-separated values combine",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Exhibition or event kind; comma-separated values combine",
+            "enum": [
+              "sellingExhibition",
+              "specialExhibition",
+              "learningAndLectures",
+              "highlightsTour",
+              "specialEvent"
+            ],
+            "in": "query",
+            "name": "exhibitions_and_events",
+            "type": "string"
+          },
+          {
+            "description": "Marquee week or collection from series_options, or happening-now",
+            "in": "query",
+            "name": "series",
+            "type": "string"
+          },
+          {
+            "description": "Keyword in event titles",
+            "in": "query",
+            "name": "keyword",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.calendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Christie's auction calendar",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/department": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one department page (`/en/departments/{slug}`). Most departments are Sitecore pages (`template` is `department`): `fields` holds the page's SEO fields and `components` the data of every component in the main zone, including the upcoming auctions with sale number, dates, location, type, viewing flag and URL, the specialist contacts with name, title, phone, email and biography, the related stories query and the promo banners. A few departments (for example `diamonds`, `guitars` and `judaica`) redirect to a landing page; for those `template` is `landing` and `blocks` holds the page's data blocks with the canonical URL. The slug comes from `christies_departments`; an unknown slug returns 404. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-department",
+        "parameters": [
+          {
+            "description": "Department slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "jewellery"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.departmentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's department page",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/departments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Christie's departments directory (`/en/departments`): every department with its name, slug, page URL and the directory's alphabetical group (`#`, `A-B`, `C-D` and so on). The English directory lists 67 departments; other locales list 56 to 65 because the site omits departments it has not translated. Pass a `slug` to `christies_department` for a department's upcoming auctions, specialists and stories. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-departments",
+        "parameters": [
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.departmentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Christie's departments",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/lot": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data a Christie's lot page (`/en/lot/lot-{lot_id}`) embeds: in `components` the lot header (title lines, estimate, price realised or current bid, status, sale and saleroom, image set, follow and bid actions) and the analytics lot and sale objects, and in `sections` every titled block of the page text (Details, Provenance, Literature, Exhibited, Essay and so on) as text and HTML. The lot id is the `object_id` that `christies_auction_lots` returns. A lot id that does not exist returns 404. A private-sale item (an id such as `SN00681887-001`, from `christies_search` with `filter_ids` `SaleType{PrivateSale}`) opens its private item page the same way. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`. Online-only lots live on a separate site: use `christies_online_lot`.",
+        "operationId": "christies-lot",
+        "parameters": [
+          {
+            "description": "Lot object id, or a private-sale item id such as SN00681887-001",
+            "in": "query",
+            "name": "lot_id",
+            "required": true,
+            "type": "string",
+            "x-example": "6616797"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.pageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's lot page",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/online-lot": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one online-only lot page (`onlineonly.christies.com/lot/{item_id}`): the Product `linked_data` (name, image, description, price), the `components.lots` entry with title lines, description, estimate, current bid and bidding status, `components.moreFrom` (related lots), the page's `bri_data_model` (sale id and number, lot number, item id) and every text section (Details, Provenance, Literature). `item_id` is the `object_id` that `christies_online_lots` and `christies_online_sale` return for each lot; an unknown id returns 404. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt` and translates the page chrome.",
+        "operationId": "christies-online-lot",
+        "parameters": [
+          {
+            "description": "Online-only lot object id",
+            "in": "query",
+            "name": "item_id",
+            "required": true,
+            "type": "string",
+            "x-example": "333618"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.onlinePageDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's online-only lot page",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/online-lots": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (84 lots) of an online-only sale's lots from the site's own read-only lot search (`POST onlineonly.christies.com/sale/searchLots`) in `data`: each lot with lot number, title lines, description, image set, estimate and bid text, bidding status (`online_only_dynamic_lot_data`), object id and URL, plus `total_hits_filtered`. `online_sale_id` comes from `christies_online_sale`. `sort_by` is `LotNumber`, `CurrentBidLowToHigh`, `CurrentBidHighToLow`, `EstimateLowToHigh`, `EstimateHighToLow`, `StartingBidLowToHigh` or `StartingBidHighToLow`; `filter_ids` takes ids from the sale's filters (for example `Artist / Maker{Chen, Wen Hsi (1906-1991)}`), separated by `|`; `search_phrase`, `estimate_low`, `estimate_high`, `price_low` and `price_high` narrow the sale. An id that does not exist returns 404.",
+        "operationId": "christies-online-lots",
+        "parameters": [
+          {
+            "description": "Online-only sale id from christies_online_sale",
+            "in": "query",
+            "name": "online_sale_id",
+            "required": true,
+            "type": "string",
+            "x-example": "3909"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "LotNumber",
+            "description": "Sort order",
+            "enum": [
+              "LotNumber",
+              "CurrentBidLowToHigh",
+              "CurrentBidHighToLow",
+              "EstimateLowToHigh",
+              "EstimateHighToLow",
+              "StartingBidLowToHigh",
+              "StartingBidHighToLow"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Keyword within the sale",
+            "in": "query",
+            "name": "search_phrase",
+            "type": "string"
+          },
+          {
+            "description": "Filter ids from the sale filters, separated by |",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string"
+          },
+          {
+            "description": "Lowest estimate",
+            "in": "query",
+            "name": "estimate_low",
+            "type": "string"
+          },
+          {
+            "description": "Highest estimate",
+            "in": "query",
+            "name": "estimate_high",
+            "type": "string"
+          },
+          {
+            "description": "Lowest price realised or current bid",
+            "in": "query",
+            "name": "price_low",
+            "type": "string"
+          },
+          {
+            "description": "Highest price realised or current bid",
+            "in": "query",
+            "name": "price_high",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.onlineLotsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the lots of a Christie's online-only sale",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/online-sale": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one online-only sale page from `onlineonly.christies.com` (`/s/{slug}/lots/{id}`), the sales `christies_calendar` lists with `sale_type` `onlineOnly` and `christies_auction` cannot open: `components.lots` holds the first 84 lots (lot number, titles, description, image set, estimate, current or starting bid and status), the filter groups with ids and counts, the sort menu and the lot search request, `components.auction` the sale's dates, status, location and totals, plus `online_sale_id`, `sale_number`, the title, description and the page's `bri_data_model`. Give `sale_id` and `sale_number` (from the calendar or the auction results), or `online_sale_id` from an earlier response; `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt` and translates the page chrome. Use `christies_online_lots` to page, sort and filter the lots and `christies_online_lot` for one lot.",
+        "operationId": "christies-online-sale",
+        "parameters": [
+          {
+            "description": "Sale id from christies_calendar; with sale_number",
+            "in": "query",
+            "name": "sale_id",
+            "type": "string",
+            "x-example": "31071"
+          },
+          {
+            "description": "Sale number from christies_calendar; with sale_id",
+            "in": "query",
+            "name": "sale_number",
+            "type": "string",
+            "x-example": "24369"
+          },
+          {
+            "description": "The online-only site sale id from an earlier response, instead of sale_id and sale_number",
+            "in": "query",
+            "name": "online_sale_id",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.onlinePageDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's online-only sale page",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/private-exhibition": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one private sales selling exhibition page (`/en/private-sales/exhibitions/{slug}-{id}/browse-works`) as its embedded data blocks in `components`: `lots` (every work on show with object id, titles, description, image set and price on request or estimate flags, the filter groups, the sort menu and the works search request) and `auction` (the exhibition's dates, venue and type), with the page title and canonical URL. The exhibition id comes from `christies_private_sales`; an unknown id returns 404. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-private-exhibition",
+        "parameters": [
+          {
+            "description": "Exhibition GUID from christies_private_sales",
+            "in": "query",
+            "name": "exhibition_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ca9f11a5-bcf2-4116-bb8f-6ea959414534"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.pageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Christie's private-sale exhibition",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/private-sales": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one list of Christie's private sales hub (`/en/private-sales/whats-on-offer`) in `data`. `section` `exhibitions` (default) lists the current selling exhibitions with title, dates, venue, type, image and exhibition URL and id (1 on 2026-12-06); `section` `categories` lists the 25 department categories of items for immediate purchase, each with the `id` that is the `DepartmentIds{id}` filter `christies_search` takes (with `SaleType{PrivateSale}` and `availability` `available`) and the category page URL. Use `christies_private_exhibition` with an exhibition id for the works on show and `christies_lot` with a private item id (such as SN00681887-001) for an item page. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-private-sales",
+        "parameters": [
+          {
+            "default": "exhibitions",
+            "description": "List to return",
+            "enum": [
+              "exhibitions",
+              "categories"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.privateSalesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Christie's private sales exhibitions and categories",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Christie's results archive page (`/en/results`), the past-sales counterpart of the calendar, decoded from the page's data stream: past live auctions and online-only sales in `events`, newest month first, each with `sale_id`, `sale_number`, `sale_room_code`, title, `sale_type`, dates, location, department, `sale_total`, URL, and the site's own `item` and `card` objects. `filters` lists every filter value with its count for the page's year (type, location, category and the year list back to 1989), `available_months` the months of that year and `series_options` (marquee weeks with count 0; the archive has no series filter). The page loads the latest month first: pass `year` and `month` together to load every month of that year from December down to `month` (month 1 returns the whole year, up to several MB). `type`, `location`, `category` and `keyword` filter the events; comma-separated values within one filter combine. Unlike `christies_auction_results` (one month from 1998 as the site's JSON), this route filters across the months of a year and reaches 1989. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`.",
+        "operationId": "christies-results",
+        "parameters": [
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Year, 1989 to the current year, with month",
+            "in": "query",
+            "minimum": 1989,
+            "name": "year",
+            "type": "integer",
+            "x-example": 2024
+          },
+          {
+            "description": "Last month to load, with year; 1 loads the whole year",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer",
+            "x-example": 11
+          },
+          {
+            "description": "Sale type; comma-separated values combine",
+            "enum": [
+              "live",
+              "onlineOnly"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Saleroom group value from filters.location, such as HGK or NYG|NYP|NYR; comma-separated values combine",
+            "in": "query",
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "description": "Department group id from filters.category, such as 7; comma-separated values combine",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Keyword in sale titles",
+            "in": "query",
+            "name": "keyword",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.calendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Christie's archive of past sales with filters",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (20 lots, up to page 500) of Christie's own lot search (`apim.christies.com/search-client`, the data behind `/en/search`) in `data`: lots from every sale, auction, online-only and private-sale, each with object id, lot number, title lines, description, image set, estimate and price realised text, sale id, number, location and type and lot URL, plus `filters` (the faceted groups with ids and counts: ways to buy, artist, category, item type, material, origin, size, theme, date) and `total_pages`. `availability` is `sold` (default, lots already sold) or `available`; `sort_by` is `relevance`, `date`, `realized_asc`, `realized_desc`, `estimate_asc` or `estimate_desc` on sold lots and `relevance`, `date`, `estimate_asc` or `estimate_desc` on available lots. `filter_ids` takes ids from `filters` (for example `CoaCategoryValues{Jewelry}`, `SaleType{PrivateSale}`, or a department id `DepartmentIds{66}` from `christies_private_sales`), separated by `|`; ids of one group widen the match, ids of different groups narrow it, and an unknown id is ignored by the upstream. `estimate_low` and `estimate_high` bound the estimate. An empty `keyword` browses every lot (4.16 million). `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt`. Use `christies_lot` with the object id for the lot page.",
+        "operationId": "christies-search",
+        "parameters": [
+          {
+            "description": "Keyword in lot titles and descriptions; empty browses every lot",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "silver"
+          },
+          {
+            "default": "sold",
+            "description": "Lot tab",
+            "enum": [
+              "sold",
+              "available"
+            ],
+            "in": "query",
+            "name": "availability",
+            "type": "string"
+          },
+          {
+            "default": "relevance",
+            "description": "Sort order",
+            "enum": [
+              "relevance",
+              "date",
+              "realized_asc",
+              "realized_desc",
+              "estimate_asc",
+              "estimate_desc"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Filter ids from filters, separated by |; for example CoaCategoryValues{Jewelry}",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string"
+          },
+          {
+            "description": "Lowest estimate",
+            "in": "query",
+            "name": "estimate_low",
+            "type": "string"
+          },
+          {
+            "description": "Highest estimate",
+            "in": "query",
+            "name": "estimate_high",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based, up to 500",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Christie's lots (sold and available)",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/search-auctions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (20 sales) of Christie's own sale search (`apim.christies.com/search-by-sale`, the Auctions tab of `/en/search`) in `data`: `auction_groups` by month with each sale's id, title, dates, location, subtitle, sale total and landing URL, plus `filters` (availability, year, category, auction type and location with counts) and `total_pages`. `availability` is `past` or `upcoming`; give it explicitly, because the upstream shows upcoming sales when no keyword is given and past sales when one is. `event_type` is `Live` or `Online`; `category`, `location` and `year` take the values the filters list (`|` combines several). `sort_by` is `end_date_desc` (default) or `end_date_asc` and applies when no keyword ranks the sales. `language` is one of `en`, `zh`, `zh-cn`, `fr`, `it`, `es`, `de`, `pt` (`zh` and `zh-cn` answer in English on this search). Use `christies_auction` and `christies_auction_lots` with the sale id for a sale's lots.",
+        "operationId": "christies-search-auctions",
+        "parameters": [
+          {
+            "description": "Keyword in sale titles; empty lists every sale",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "silver"
+          },
+          {
+            "description": "Past or upcoming sales",
+            "enum": [
+              "past",
+              "upcoming"
+            ],
+            "in": "query",
+            "name": "availability",
+            "type": "string"
+          },
+          {
+            "description": "Auction type; | combines",
+            "enum": [
+              "Live",
+              "Online"
+            ],
+            "in": "query",
+            "name": "event_type",
+            "type": "string"
+          },
+          {
+            "description": "Department group from filters, such as Fine+Art; | combines",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Sale city from filters, such as New+York; | combines",
+            "in": "query",
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "description": "Sale year, such as 2020; | combines",
+            "in": "query",
+            "name": "year",
+            "type": "string"
+          },
+          {
+            "default": "end_date_desc",
+            "description": "Sort by sale end date",
+            "enum": [
+              "end_date_desc",
+              "end_date_asc"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "en",
+            "description": "Locale",
+            "enum": [
+              "en",
+              "zh",
+              "zh-cn",
+              "fr",
+              "it",
+              "es",
+              "de",
+              "pt"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.saleSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Christie's auctions by keyword and filter",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/specialist": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the specialist Christie's shows on one private-sale item (\"Contact the specialist\" on the item and on each work of a selling exhibition) in `data.specialist`: `name`, `position`, `department`, `intro` (biography, HTML), `email` and `phone` (each with its `mailto:` or `tel:` url and text) and the `image` set. `item_id` is a private-sale item id such as `SN00702160-001`, found in `christies_search` (with `SaleType{PrivateSale}`), `christies_private_exhibition` and `christies_lot`; it is matched upper-case and an unknown or non-private id returns 404. Several items share a specialist (3 distinct specialists on 10 sampled items on 2026-12-07). The site has no other specialist profile page; the whole directory is `christies_specialists` and a department's specialists are in `christies_department`.",
+        "operationId": "christies-specialist",
+        "parameters": [
+          {
+            "description": "Private-sale item id",
+            "in": "query",
+            "name": "item_id",
+            "required": true,
+            "type": "string",
+            "x-example": "SN00702160-001"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.specialistResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the specialist on a Christie's private-sale item",
+        "tags": [
+          "christies"
+        ]
+      }
+    },
+    "/christies/specialists": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the specialist directory Christie's publishes on its private sales hub (`/en/private-sales/whats-on-offer`, \"Contact a specialist\") in `data.contacts`: every listed specialist with `fullName`, `position` (title), `departmentName`, `email`, `phone`, `biography` (HTML) and the `image` set (23 on 2026-12-07, across ten departments). The directory takes no filter: the upstream ignores department, name, location, paging and sort parameters and returns the whole list, so none is exposed. `departmentName` is a `christies_departments` name with `&` written as `and` (for example `Post-War & Contemporary Art` is the slug `post-war-and-contemporary-art`); the specialists a department page lists are in `christies_department`, and the specialist on one private-sale item is `christies_specialist`. Contact details are returned exactly as Christie's publishes them.",
+        "operationId": "christies-specialists",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/christies.specialistsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Christie's Private Sales specialists",
+        "tags": [
+          "christies"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "christies"
+    }
+  ]
+}

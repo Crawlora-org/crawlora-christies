@@ -1,0 +1,1933 @@
+{
+  "platform": "christies",
+  "operationCount": 20,
+  "operationIds": [
+    "christies-artist",
+    "christies-artist-lots",
+    "christies-artists",
+    "christies-auction",
+    "christies-auction-lots",
+    "christies-auction-results",
+    "christies-calendar",
+    "christies-department",
+    "christies-departments",
+    "christies-lot",
+    "christies-online-lot",
+    "christies-online-lots",
+    "christies-online-sale",
+    "christies-private-exhibition",
+    "christies-private-sales",
+    "christies-results",
+    "christies-search",
+    "christies-search-auctions",
+    "christies-specialist",
+    "christies-specialists"
+  ],
+  "methods": {
+    "artist": "christies-artist",
+    "artist_lots": "christies-artist-lots",
+    "artists": "christies-artists",
+    "auction": "christies-auction",
+    "auction_lots": "christies-auction-lots",
+    "auction_results": "christies-auction-results",
+    "calendar": "christies-calendar",
+    "department": "christies-department",
+    "departments": "christies-departments",
+    "lot": "christies-lot",
+    "online_lot": "christies-online-lot",
+    "online_lots": "christies-online-lots",
+    "online_sale": "christies-online-sale",
+    "private_exhibition": "christies-private-exhibition",
+    "private_sales": "christies-private-sales",
+    "results": "christies-results",
+    "search": "christies-search",
+    "search_auctions": "christies-search-auctions",
+    "specialist": "christies-specialist",
+    "specialists": "christies-specialists"
+  },
+  "operations": {
+    "christies-artist": {
+      "id": "christies-artist",
+      "method": "GET",
+      "path": "/christies/artist",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Artist page slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "andy-warhol"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-artist-lots": {
+      "id": "christies-artist-lots",
+      "method": "GET",
+      "path": "/christies/artist-lots",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "datasource_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "availability",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "upcoming",
+            "past"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "alllots_asc",
+            "alllots_desc"
+          ]
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_low",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_high",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The artist page_id from christies_artist",
+          "in": "query",
+          "name": "page_id",
+          "required": true,
+          "type": "string",
+          "x-example": "ceb571a4-5f50-4792-a857-f6d3e9dbc7d1"
+        },
+        {
+          "description": "The artist page datasource_id from christies_artist; all artist pages share the default",
+          "in": "query",
+          "name": "datasource_id",
+          "type": "string"
+        },
+        {
+          "default": "all",
+          "description": "Lots to list",
+          "enum": [
+            "all",
+            "upcoming",
+            "past"
+          ],
+          "in": "query",
+          "name": "availability",
+          "type": "string"
+        },
+        {
+          "default": "relevance",
+          "description": "Sort order",
+          "enum": [
+            "relevance",
+            "alllots_asc",
+            "alllots_desc"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "description": "Keyword within the artist lots",
+          "in": "query",
+          "name": "keyword",
+          "type": "string"
+        },
+        {
+          "description": "Filter ids from the artist filters, separated by |",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string"
+        },
+        {
+          "description": "Lowest estimate",
+          "in": "query",
+          "name": "estimate_low",
+          "type": "string"
+        },
+        {
+          "description": "Highest estimate",
+          "in": "query",
+          "name": "estimate_high",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Index of the first lot, 50 lots per call",
+          "in": "query",
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-artists": {
+      "id": "christies-artists",
+      "method": "GET",
+      "path": "/christies/artists",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-auction": {
+      "id": "christies-auction",
+      "method": "GET",
+      "path": "/christies/auction",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sale_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sale id",
+          "in": "query",
+          "name": "sale_id",
+          "required": true,
+          "type": "string",
+          "x-example": "31190"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-auction-lots": {
+      "id": "christies-auction-lots",
+      "method": "GET",
+      "path": "/christies/auction-lots",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sale_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sale_number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sale_room_code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt",
+            "ja",
+            "ko"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "lotnumber",
+            "highestimate_asc",
+            "highestimate_desc"
+          ]
+        },
+        {
+          "name": "search_phrase",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_low",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_high",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "load_all",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sale id",
+          "in": "query",
+          "name": "sale_id",
+          "required": true,
+          "type": "string",
+          "x-example": "31190"
+        },
+        {
+          "description": "Sale number",
+          "in": "query",
+          "name": "sale_number",
+          "required": true,
+          "type": "string",
+          "x-example": "24543"
+        },
+        {
+          "description": "Saleroom code",
+          "in": "query",
+          "name": "sale_room_code",
+          "required": true,
+          "type": "string",
+          "x-example": "CKS"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt",
+            "ja",
+            "ko"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "lotnumber",
+          "description": "Sort order",
+          "enum": [
+            "lotnumber",
+            "highestimate_asc",
+            "highestimate_desc"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "description": "Keyword within the sale",
+          "in": "query",
+          "name": "search_phrase",
+          "type": "string"
+        },
+        {
+          "description": "Filter id from the sale page",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string"
+        },
+        {
+          "description": "Lowest estimate",
+          "in": "query",
+          "name": "estimate_low",
+          "type": "string"
+        },
+        {
+          "description": "Highest estimate",
+          "in": "query",
+          "name": "estimate_high",
+          "type": "string"
+        },
+        {
+          "description": "Return every lot of the selection in one response",
+          "in": "query",
+          "name": "load_all",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-auction-results": {
+      "id": "christies-auction-results",
+      "method": "GET",
+      "path": "/christies/auction-results",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt",
+            "ja",
+            "ko"
+          ]
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt",
+            "ja",
+            "ko"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Month 1-12; give with year",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "description": "Year, 1998 onward; give with month",
+          "in": "query",
+          "minimum": 1998,
+          "name": "year",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-calendar": {
+      "id": "christies-calendar",
+      "method": "GET",
+      "path": "/christies/calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "live",
+            "onlineOnly"
+          ]
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "exhibitions_and_events",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sellingExhibition",
+            "specialExhibition",
+            "learningAndLectures",
+            "highlightsTour",
+            "specialEvent"
+          ]
+        },
+        {
+          "name": "series",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Last year to load, with month; the current year or later",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "description": "Last month to load, with year",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "description": "Sale type; comma-separated values combine",
+          "enum": [
+            "live",
+            "onlineOnly"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Saleroom group value from filters.location, such as CKS or NEW|NYR; comma-separated values combine",
+          "in": "query",
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "description": "Department group id from filters.category, such as 7; comma-separated values combine",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Exhibition or event kind; comma-separated values combine",
+          "enum": [
+            "sellingExhibition",
+            "specialExhibition",
+            "learningAndLectures",
+            "highlightsTour",
+            "specialEvent"
+          ],
+          "in": "query",
+          "name": "exhibitions_and_events",
+          "type": "string"
+        },
+        {
+          "description": "Marquee week or collection from series_options, or happening-now",
+          "in": "query",
+          "name": "series",
+          "type": "string"
+        },
+        {
+          "description": "Keyword in event titles",
+          "in": "query",
+          "name": "keyword",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-department": {
+      "id": "christies-department",
+      "method": "GET",
+      "path": "/christies/department",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Department slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "jewellery"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-departments": {
+      "id": "christies-departments",
+      "method": "GET",
+      "path": "/christies/departments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-lot": {
+      "id": "christies-lot",
+      "method": "GET",
+      "path": "/christies/lot",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lot_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Lot object id, or a private-sale item id such as SN00681887-001",
+          "in": "query",
+          "name": "lot_id",
+          "required": true,
+          "type": "string",
+          "x-example": "6616797"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-online-lot": {
+      "id": "christies-online-lot",
+      "method": "GET",
+      "path": "/christies/online-lot",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Online-only lot object id",
+          "in": "query",
+          "name": "item_id",
+          "required": true,
+          "type": "string",
+          "x-example": "333618"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-online-lots": {
+      "id": "christies-online-lots",
+      "method": "GET",
+      "path": "/christies/online-lots",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "online_sale_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "LotNumber",
+            "CurrentBidLowToHigh",
+            "CurrentBidHighToLow",
+            "EstimateLowToHigh",
+            "EstimateHighToLow",
+            "StartingBidLowToHigh",
+            "StartingBidHighToLow"
+          ]
+        },
+        {
+          "name": "search_phrase",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_low",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_high",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "price_low",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "price_high",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Online-only sale id from christies_online_sale",
+          "in": "query",
+          "name": "online_sale_id",
+          "required": true,
+          "type": "string",
+          "x-example": "3909"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "LotNumber",
+          "description": "Sort order",
+          "enum": [
+            "LotNumber",
+            "CurrentBidLowToHigh",
+            "CurrentBidHighToLow",
+            "EstimateLowToHigh",
+            "EstimateHighToLow",
+            "StartingBidLowToHigh",
+            "StartingBidHighToLow"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "description": "Keyword within the sale",
+          "in": "query",
+          "name": "search_phrase",
+          "type": "string"
+        },
+        {
+          "description": "Filter ids from the sale filters, separated by |",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string"
+        },
+        {
+          "description": "Lowest estimate",
+          "in": "query",
+          "name": "estimate_low",
+          "type": "string"
+        },
+        {
+          "description": "Highest estimate",
+          "in": "query",
+          "name": "estimate_high",
+          "type": "string"
+        },
+        {
+          "description": "Lowest price realised or current bid",
+          "in": "query",
+          "name": "price_low",
+          "type": "string"
+        },
+        {
+          "description": "Highest price realised or current bid",
+          "in": "query",
+          "name": "price_high",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-online-sale": {
+      "id": "christies-online-sale",
+      "method": "GET",
+      "path": "/christies/online-sale",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sale_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sale_number",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "online_sale_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sale id from christies_calendar; with sale_number",
+          "in": "query",
+          "name": "sale_id",
+          "type": "string",
+          "x-example": "31071"
+        },
+        {
+          "description": "Sale number from christies_calendar; with sale_id",
+          "in": "query",
+          "name": "sale_number",
+          "type": "string",
+          "x-example": "24369"
+        },
+        {
+          "description": "The online-only site sale id from an earlier response, instead of sale_id and sale_number",
+          "in": "query",
+          "name": "online_sale_id",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-private-exhibition": {
+      "id": "christies-private-exhibition",
+      "method": "GET",
+      "path": "/christies/private-exhibition",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "exhibition_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exhibition GUID from christies_private_sales",
+          "in": "query",
+          "name": "exhibition_id",
+          "required": true,
+          "type": "string",
+          "x-example": "ca9f11a5-bcf2-4116-bb8f-6ea959414534"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-private-sales": {
+      "id": "christies-private-sales",
+      "method": "GET",
+      "path": "/christies/private-sales",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "exhibitions",
+            "categories"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "exhibitions",
+          "description": "List to return",
+          "enum": [
+            "exhibitions",
+            "categories"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-results": {
+      "id": "christies-results",
+      "method": "GET",
+      "path": "/christies/results",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "live",
+            "onlineOnly"
+          ]
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Year, 1989 to the current year, with month",
+          "in": "query",
+          "minimum": 1989,
+          "name": "year",
+          "type": "integer",
+          "x-example": 2024
+        },
+        {
+          "description": "Last month to load, with year; 1 loads the whole year",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer",
+          "x-example": 11
+        },
+        {
+          "description": "Sale type; comma-separated values combine",
+          "enum": [
+            "live",
+            "onlineOnly"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Saleroom group value from filters.location, such as HGK or NYG|NYP|NYR; comma-separated values combine",
+          "in": "query",
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "description": "Department group id from filters.category, such as 7; comma-separated values combine",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Keyword in sale titles",
+          "in": "query",
+          "name": "keyword",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-search": {
+      "id": "christies-search",
+      "method": "GET",
+      "path": "/christies/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "availability",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sold",
+            "available"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "date",
+            "realized_asc",
+            "realized_desc",
+            "estimate_asc",
+            "estimate_desc"
+          ]
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_low",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "estimate_high",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword in lot titles and descriptions; empty browses every lot",
+          "in": "query",
+          "name": "keyword",
+          "type": "string",
+          "x-example": "silver"
+        },
+        {
+          "default": "sold",
+          "description": "Lot tab",
+          "enum": [
+            "sold",
+            "available"
+          ],
+          "in": "query",
+          "name": "availability",
+          "type": "string"
+        },
+        {
+          "default": "relevance",
+          "description": "Sort order",
+          "enum": [
+            "relevance",
+            "date",
+            "realized_asc",
+            "realized_desc",
+            "estimate_asc",
+            "estimate_desc"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "description": "Filter ids from filters, separated by |; for example CoaCategoryValues{Jewelry}",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string"
+        },
+        {
+          "description": "Lowest estimate",
+          "in": "query",
+          "name": "estimate_low",
+          "type": "string"
+        },
+        {
+          "description": "Highest estimate",
+          "in": "query",
+          "name": "estimate_high",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based, up to 500",
+          "in": "query",
+          "maximum": 500,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-search-auctions": {
+      "id": "christies-search-auctions",
+      "method": "GET",
+      "path": "/christies/search-auctions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "availability",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "past",
+            "upcoming"
+          ]
+        },
+        {
+          "name": "event_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Live",
+            "Online"
+          ]
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "end_date_desc",
+            "end_date_asc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword in sale titles; empty lists every sale",
+          "in": "query",
+          "name": "keyword",
+          "type": "string",
+          "x-example": "silver"
+        },
+        {
+          "description": "Past or upcoming sales",
+          "enum": [
+            "past",
+            "upcoming"
+          ],
+          "in": "query",
+          "name": "availability",
+          "type": "string"
+        },
+        {
+          "description": "Auction type; | combines",
+          "enum": [
+            "Live",
+            "Online"
+          ],
+          "in": "query",
+          "name": "event_type",
+          "type": "string"
+        },
+        {
+          "description": "Department group from filters, such as Fine+Art; | combines",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Sale city from filters, such as New+York; | combines",
+          "in": "query",
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "description": "Sale year, such as 2020; | combines",
+          "in": "query",
+          "name": "year",
+          "type": "string"
+        },
+        {
+          "default": "end_date_desc",
+          "description": "Sort by sale end date",
+          "enum": [
+            "end_date_desc",
+            "end_date_asc"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "en",
+          "description": "Locale",
+          "enum": [
+            "en",
+            "zh",
+            "zh-cn",
+            "fr",
+            "it",
+            "es",
+            "de",
+            "pt"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-specialist": {
+      "id": "christies-specialist",
+      "method": "GET",
+      "path": "/christies/specialist",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Private-sale item id",
+          "in": "query",
+          "name": "item_id",
+          "required": true,
+          "type": "string",
+          "x-example": "SN00702160-001"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "christies-specialists": {
+      "id": "christies-specialists",
+      "method": "GET",
+      "path": "/christies/specialists",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
